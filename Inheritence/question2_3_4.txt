@@ -1,0 +1,8 @@
+2. Explain the “is-a” relationship in inheritance and contrast it with the “has-a” relationship (composition).
+Inheritance represents an is-a relationship: a Car is a Vehicle. Composition represents a has-a relationship: a Car has a Engine.
+
+3. What is method overriding? Explain the role of keywords like ‘virtual’/‘override’ in C++ and the ‘@Override’ annotation in Java.
+Method overriding means redefining a method from a superclass in a subclass with the same signature. In C++, virtual enables overriding and override makes it explicit. In Java, methods are virtual by default, and @Override helps catch mistakes when overriding.
+
+4. What is the “Diamond Problem” related to multiple inheritance? Explain how C++ addresses it (e.g., virtual inheritance) versus how Java avoids it by using interfaces.
+The diamond problem happens when a class inherits from two classes that share a common base, causing ambiguity. C++ fixes it with virtual inheritance. Java avoids it entirely by not allowing multiple class inheritance—only multiple interfaces.

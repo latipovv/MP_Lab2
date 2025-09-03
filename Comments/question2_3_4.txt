@@ -1,0 +1,8 @@
+2. Why are comments important for code maintainability, especially when working in a team?
+Comments explain the purpose and reasoning behind code. In a team, they make it easier for others to understand, maintain, and extend the code without confusion.
+
+3. What is the purpose of documentation comment systems like Javadoc for Java and Doxygen for C++?
+They turn special comments into structured documentation, making it easy to generate manuals or references for classes and methods without reading the raw code.
+
+4. Discuss the philosophy “Good code is self-documenting.” When might comments still be necessary even if the code is very clear?
+Good naming and structure make code readable, but comments are still needed to explain tricky logic, unusual design choices, or edge cases that aren’t obvious from the code itself.

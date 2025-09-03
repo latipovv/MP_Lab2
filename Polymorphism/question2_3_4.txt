@@ -1,0 +1,110 @@
+2. Question: Differentiate between compile-time (static) and runtime (dynamic) polymorphism
+
+Compile-time (static) polymorphism → achieved by method overloading in Java.
+Example:
+
+class MathUtils {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+
+
+Here add(int, int) and add(double, double) are resolved at compile time depending on argument types.
+
+Runtime (dynamic) polymorphism → achieved by method overriding.
+Example:
+
+class Animal {
+    void sound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog(); // reference of parent, object of child
+        a.sound(); // resolves at runtime → "Dog barks"
+    }
+}
+
+3. Question: What is an abstract class? What is an interface (Java)? When to use one over the other?
+
+Abstract class:
+
+Can have abstract methods (no body) + concrete methods (with body).
+
+Can have fields, constructors, etc.
+
+Use when you want to share common code/fields among subclasses.
+
+abstract class Vehicle {
+    abstract void drive(); // must be overridden
+    void fuelUp() { System.out.println("Fueling vehicle..."); } // shared behavior
+}
+
+
+Interface:
+
+Only has method signatures (till Java 7), and from Java 8 can also have default and static methods.
+
+No constructors, no fields (only constants).
+
+Use when you want to define capabilities/contract that multiple classes can implement (like Comparable, Runnable).
+
+interface Flyable {
+    void fly();
+}
+
+
+👉 When to use:
+
+Use abstract class if classes share state (fields) and implementation.
+
+Use interface if unrelated classes need to implement common behavior.
+
+4. Question: How do interfaces in Java and abstract classes in C++ (pure virtual) achieve polymorphism?
+
+In Java, polymorphism comes from using interfaces and treating objects via their interface reference:
+
+interface Drawable {
+    void draw();
+}
+
+class Circle implements Drawable {
+    public void draw() {
+        System.out.println("Drawing Circle");
+    }
+}
+
+class Rectangle implements Drawable {
+    public void draw() {
+        System.out.println("Drawing Rectangle");
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        Drawable d1 = new Circle();
+        Drawable d2 = new Rectangle();
+
+        d1.draw(); // "Drawing Circle"
+        d2.draw(); // "Drawing Rectangle"
+    }
+}
+
+
+In C++, the same thing is achieved with pure virtual functions in an abstract base class.
+
+👉 In both cases, we don’t care about the actual type (Circle or Rectangle), we only care that it’s Drawable (Java) or Shape (C++). That’s polymorphism.

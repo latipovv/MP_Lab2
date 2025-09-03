@@ -1,0 +1,8 @@
+2. What is the difference between a ‘class’ and an ‘object’ (or instance)?
+A class is just the blueprint or definition, while an object is the actual thing created from that blueprint. For example, BankAccount is a class, but myAccount is an object.
+
+3. Explain the purpose of ‘public’, ‘private’, and ‘protected’ access specifiers.
+public means accessible from anywhere, private means only inside the class itself, and protected means accessible in the class and its subclasses. They’re used to control what can be seen or modified from outside.
+
+4. What is a constructor? What is a default constructor, and when is it provided automatically?
+A constructor is a special method that runs when an object is created, usually to initialize values. If you don’t write one, the compiler automatically provides a default constructor with no parameters.

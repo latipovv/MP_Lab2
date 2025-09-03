@@ -1,0 +1,67 @@
+2. Question: Purpose of try, catch, and finally
+
+try block: Wraps the code that might throw an exception.
+
+catch block: Handles the exception if one is thrown.
+
+finally block: Contains code that always executes (cleanup, closing files, releasing connections), whether or not an exception occurred.
+
+👉 In Java: finally exists as a language feature.
+👉 In C++: no finally keyword. Instead, C++ relies on RAII (Resource Acquisition Is Initialization).
+
+Resources (like files, locks, memory) are tied to an object’s lifetime.
+
+When the object goes out of scope, its destructor is automatically called, cleaning up resources even if an exception occurs.
+
+Example in C++:
+
+{
+    std::lock_guard<std::mutex> lock(m); // acquires lock
+    // work here
+} // destructor releases lock automatically
+
+3. Question: Checked vs Unchecked Exceptions in Java & C++
+
+Checked exceptions (Java)
+
+Must be declared with throws in method signature.
+
+Must be handled with try-catch or declared further.
+
+Example: IOException.
+
+Unchecked exceptions (Java)
+
+Subclasses of RuntimeException.
+
+Don’t need to be declared or caught.
+
+Example: NullPointerException, IllegalArgumentException.
+
+C++
+
+No distinction between checked/unchecked in the type system.
+
+Any exception type can be thrown, and the compiler doesn’t force you to handle it.
+
+4. Question: Advantages & Disadvantages of Exceptions
+
+✅ Advantages
+
+Separation of error handling and business logic → cleaner code.
+
+Propagates errors automatically up the call stack without manual checks.
+
+More expressive than error codes (different exception types for different errors).
+
+Helps avoid silent failures since exceptions must be dealt with.
+
+❌ Disadvantages / Pitfalls
+
+Performance overhead (throwing/catching is expensive compared to returning error codes).
+
+Overuse can make code messy and harder to follow.
+
+If not properly caught, can crash the program.
+
+In C++, throwing exceptions across DLL boundaries can be dangerous if different runtimes are used.

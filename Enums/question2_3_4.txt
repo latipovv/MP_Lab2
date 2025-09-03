@@ -1,0 +1,8 @@
+2. What are the main advantages of using enums instead of string or integer constants for representing a fixed set of values?
+Enums give clear meaning, reduce errors from typos, and make code easier to read compared to random numbers or strings.
+
+3. In what ways can enums improve the type safety and self-documentation of your code?
+With enums, only valid values can be used, preventing mistakes. They also act as self-explaining labels, so the code documents itself better.
+
+4. Compare the capabilities of enums in Java and C++. For instance, can they have methods or fields? How do they differ in terms of typesafety from older C-style enums?
+C++ scoped enums (enum class) and Java enums are type-safe, unlike old C-style enums that behaved like integers. Java enums are more powerful because they can have fields, constructors, and methods, while C++ enums are more limited (though C++11+ improved them).

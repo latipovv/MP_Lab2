@@ -1,0 +1,10 @@
+    2. Primitive types directly store their data to the memory and they are fixed in size, stored in a stack
+and not objects. Whereas Reference types store a reference/pointer to the actual data, which lives on the heap.
+The variable itself holds the the memory adress, not the value
+
+    3.Scobe is a region of a program(depending on the variable) where variable can be accessed.
+Variables that are created in a certain function/method only exist in that block and terminated once
+the method ends.
+    4.Statically typed languages like Java and C++'s variable is known at a compile time and checked by the
+compiler. Where as dynamically typed language's (such as Python and JavaScript) types are associated with values,
+The type is checked at a runtime, so you can reassign a variable to different type.

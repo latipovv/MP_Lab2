@@ -1,0 +1,8 @@
+2. What is the primary goal of patterns like mixins or interfaces with default methods? How do they promote code reuse without forcing a strict “is-a” hierarchy?
+The goal is to share functionality across classes without locking them into one inheritance tree. They let unrelated classes reuse common logic without pretending to be the same type.
+
+3. How can Java’s default methods in interfaces be used to achieve a similar outcome to the mixin pattern?
+A default method in an interface provides ready-made functionality. Any class that implements the interface automatically gets that behavior, like a mixin.
+
+4. Discuss the trade-offs between using inheritance, composition, and mixin-like patterns for adding functionality to a class.
+Inheritance is simple but rigid, composition is flexible but adds boilerplate, and mixins/interfaces with defaults give reuse without hierarchy, though they can complicate class design if overused.

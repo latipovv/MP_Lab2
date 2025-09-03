@@ -1,0 +1,48 @@
+2. Question: What problem does asynchronous programming solve?
+
+The main problem: blocking operations.
+
+In apps with I/O operations (network requests, database calls, file reads/writes), the CPU often waits idly for the operation to complete.
+
+Asynchronous programming solves this by allowing the program to continue other work while waiting for I/O, improving responsiveness and throughput.
+
+👉 Example: A web server can handle thousands of requests without creating a thread for each, because I/O (like waiting on a database) happens asynchronously.
+
+3. Question: Difference between parallel and concurrent execution
+
+Concurrent execution → Tasks make progress together, but not necessarily at the same time. Think task switching. Example: single-core CPU handling multiple processes via time slicing.
+
+Parallel execution → Tasks literally run at the same time on different processors/cores. Example: summing an array using multiple threads simultaneously.
+
+👉 In short:
+
+Concurrency = dealing with many things at once (interleaved).
+
+Parallelism = doing many things at once (simultaneous).
+
+4. Question: What is a Future or Promise?
+
+Future/Promise is a placeholder object that represents the result of an asynchronous operation.
+
+It allows you to check, wait for, or retrieve the result once it’s ready.
+
+In Java:
+
+Future<T>: basic form, you can call future.get() to block and retrieve result.
+
+CompletableFuture<T>: more powerful, supports non-blocking callbacks (thenApply, thenAccept) and composition of async tasks.
+
+CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> "Hello");
+future.thenAccept(result -> System.out.println("Result: " + result));
+
+In C++:
+
+std::future<T>: works with std::async or std::promise.
+
+Call .get() to retrieve result (blocks until ready).
+
+std::future<int> f = std::async([](){ return 42; });
+int result = f.get(); // waits and retrieves 42
+
+
+👉 Role: Futures/Promises decouple the asynchronous computation from the retrieval of the result, making async programming manageable.

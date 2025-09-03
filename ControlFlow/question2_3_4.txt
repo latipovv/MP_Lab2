@@ -1,0 +1,17 @@
+2. A while loop checks its condition before executing the body,
+so if the condition is false from the start the body may never run at all.
+A do-while loop, on the other hand, executes the body once first and only then checks the condition,
+which means it always runs at least once. That’s why you would use do-while in cases like user input,
+where you need the code to run at least once before checking validity.
+
+3. A switch statement is used when you want to branch execution based on the value of a variable.
+Inside it, case labels define each possible branch. The break keyword is used to stop execution after
+a case, otherwise the program falls through and keeps executing the next cases. The default label acts
+like an “else” and runs if none of the cases match.
+
+4. Short-circuit evaluation means that with the logical AND operator (&&), if the first condition is false,
+the second one will not even be checked, because the result is already false. With the
+logical OR operator (||), if the first condition is true, the second one will not be checked,
+because the result is already true. This is useful when the second condition could cause an error.
+For example: if (str != null && str.length() > 0) will only check the length of the string if it is not null,
+which prevents a NullPointerException.

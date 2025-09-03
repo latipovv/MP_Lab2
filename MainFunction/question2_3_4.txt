@@ -1,0 +1,10 @@
+2. The main function is the entry point of a program.
+In Java, it is static so the JVM can call it without creating an object, since no objects exist at program startup.
+
+3. In C++, main is int main(int argc, char* argv[]) — it returns an integer (exit status),
+takes argc and argv (including program name), and has no access modifier.
+In Java, main is public static void main(String[] args) — it returns void,
+takes only args (excluding program name), and must be public and static.
+
+4. In C++, the return value of main is the exit status (0 = success, non-zero = error).
+In Java, main is void, but exit status is set with System.exit(code), where non-zero indicates error.
